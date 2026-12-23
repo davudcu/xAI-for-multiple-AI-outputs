@@ -99,4 +99,6 @@ Calibration by decile, LOS error by band (1–2, 2–3, 3–7 and over 7 days), 
 
 ## Changes after seeing results
 
-None yet.
+- No rule, metric or threshold was changed.
+- One exploratory check was added: whether prolonged stay is over-predicted more for high-risk patients who die (`src/followup_checks.py`). It is reported as exploratory in `docs/section1_results.md`.
+- `src/followup_checks.py` also reproduces the simulation quoted above.

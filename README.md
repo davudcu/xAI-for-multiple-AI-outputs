@@ -39,3 +39,5 @@ This needs `data/oof_predictions.csv` and writes tables to `results/`. To test f
 To rerun the raw vs log1p comparison for LOS:
 
     python src/los_target_check.py
+
+Results and the conflict-case list are in `docs/section1_results.md`.
