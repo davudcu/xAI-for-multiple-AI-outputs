@@ -3,7 +3,7 @@
 ## Setup
 
     python3 -m venv .venv
-    source .venv/bin/activate
+    source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
     pip install -r requirements.txt
 
 ## Data
@@ -17,3 +17,17 @@
     python make_folds.py
     cd ..
     pytest -q
+
+## Evaluate
+
+The rules are in `docs/evaluation_plan.md`, and the data and fold review is in `docs/data_review.md`.
+
+    python src/evaluate_oof.py
+
+This needs `data/oof_predictions.csv` and writes tables to `results/`. To test for input-level conflicts, also pass the leave-one-input-out predictions:
+
+    python src/evaluate_oof.py --ablation data/oof_ablation.csv
+
+To rerun the raw vs log1p comparison for LOS:
+
+    python src/los_target_check.py
