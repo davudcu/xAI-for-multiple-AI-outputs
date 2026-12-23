@@ -1,0 +1,134 @@
+{
+  "seed": 42,
+  "scikit_learn": "1.10.0",
+  "cv": "5 folds from data/folds.csv, grouped by uniquepid",
+  "features": [
+    "age",
+    "bmi",
+    "surgery",
+    "admission_group",
+    "heart_rate_p5",
+    "heart_rate_median",
+    "heart_rate_p95",
+    "heart_rate_iqr",
+    "heart_rate_trend",
+    "respiratory_rate_p5",
+    "respiratory_rate_median",
+    "respiratory_rate_p95",
+    "respiratory_rate_trend",
+    "spo2_p5",
+    "spo2_median",
+    "spo2_p95",
+    "spo2_trend",
+    "systolic_bp_p5",
+    "systolic_bp_median",
+    "systolic_bp_p95",
+    "systolic_bp_iqr",
+    "systolic_bp_trend",
+    "temperature_p5",
+    "temperature_median",
+    "temperature_p95",
+    "gcs",
+    "creatinine",
+    "sodium",
+    "glucose",
+    "lactate_measured",
+    "mechanical_ventilation",
+    "vasopressors",
+    "dialysis"
+  ],
+  "ablation_groups": {
+    "age": [
+      "age"
+    ],
+    "bmi": [
+      "bmi"
+    ],
+    "surgery": [
+      "surgery"
+    ],
+    "admission_group": [
+      "admission_group"
+    ],
+    "heart_rate": [
+      "heart_rate_p5",
+      "heart_rate_median",
+      "heart_rate_p95",
+      "heart_rate_iqr",
+      "heart_rate_trend"
+    ],
+    "respiratory_rate": [
+      "respiratory_rate_p5",
+      "respiratory_rate_median",
+      "respiratory_rate_p95",
+      "respiratory_rate_trend"
+    ],
+    "spo2": [
+      "spo2_p5",
+      "spo2_median",
+      "spo2_p95",
+      "spo2_trend"
+    ],
+    "systolic_bp": [
+      "systolic_bp_p5",
+      "systolic_bp_median",
+      "systolic_bp_p95",
+      "systolic_bp_iqr",
+      "systolic_bp_trend"
+    ],
+    "temperature": [
+      "temperature_p5",
+      "temperature_median",
+      "temperature_p95"
+    ],
+    "gcs": [
+      "gcs"
+    ],
+    "creatinine": [
+      "creatinine"
+    ],
+    "sodium": [
+      "sodium"
+    ],
+    "glucose": [
+      "glucose"
+    ],
+    "lactate_measured": [
+      "lactate_measured"
+    ],
+    "mechanical_ventilation": [
+      "mechanical_ventilation"
+    ],
+    "vasopressors": [
+      "vasopressors"
+    ],
+    "dialysis": [
+      "dialysis"
+    ]
+  },
+  "models": {
+    "y_hosp_mortality": {
+      "type": "LogisticRegression",
+      "params": {
+        "alpha": 10.0,
+        "max_iter": 5000,
+        "random_state": 42
+      }
+    },
+    "y_prolonged_icu_stay": {
+      "type": "LogisticRegression",
+      "params": {
+        "alpha": 10.0,
+        "max_iter": 5000,
+        "random_state": 42
+      }
+    },
+    "y_icu_los_days": {
+      "type": "Ridge",
+      "params": {
+        "alpha": 100.0
+      },
+      "target": "log1p"
+    }
+  }
+}

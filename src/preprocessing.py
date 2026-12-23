@@ -9,11 +9,22 @@ OUTPUT_COLUMNS = ["y_hosp_mortality", "y_icu_los_days", "y_prolonged_icu_stay"]
 CATEGORICAL_COLUMNS = ["admission_group"]
 DROP_COLUMNS = ["urine_output", "temperature_trend"]
 GROUP_COLUMN = "uniquepid"
+# listing model inputs explicitly so new columns never become features:
+FEATURE_COLUMNS = [
+    "age", "bmi", "surgery", "admission_group",
+    "heart_rate_p5", "heart_rate_median", "heart_rate_p95", "heart_rate_iqr", "heart_rate_trend",
+    "respiratory_rate_p5", "respiratory_rate_median", "respiratory_rate_p95", "respiratory_rate_trend",
+    "spo2_p5", "spo2_median", "spo2_p95", "spo2_trend",
+    "systolic_bp_p5", "systolic_bp_median", "systolic_bp_p95", "systolic_bp_iqr", "systolic_bp_trend",
+    "temperature_p5", "temperature_median", "temperature_p95",
+    "gcs", "creatinine", "sodium", "glucose", "lactate_measured",
+    "mechanical_ventilation", "vasopressors", "dialysis",
+]
 
 
 def load_cohort(path):
     df = pd.read_csv(path)
-    required = set(ID_COLUMNS + OUTPUT_COLUMNS)
+    required = set(ID_COLUMNS + OUTPUT_COLUMNS + FEATURE_COLUMNS)
     missing = required - set(df.columns)
     if missing:
         raise ValueError(f"cohort.csv is missing columns: {sorted(missing)}")
@@ -21,8 +32,7 @@ def load_cohort(path):
 
 
 def get_feature_columns(df):
-    drop = set(ID_COLUMNS + OUTPUT_COLUMNS + DROP_COLUMNS)
-    return [c for c in df.columns if c not in drop]
+    return [c for c in FEATURE_COLUMNS if c in df.columns]
 
 
 def split_Xy(df):
